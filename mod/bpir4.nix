@@ -79,27 +79,20 @@
     lib.makeOverridable f {};
 
   kernel = pkgsCross.buildLinux {
-    version = "7.3.0";
-    modDirVersion = "7.3.0";
+    version = "7.4.0-rc3";
+    modDirVersion = "7.4.0-rc3";
     src = fetchTree {
       type = "github";
       owner = "K900";
       repo = "linux";
       # ref = "refs/heads/bpi-r4-mt76-next";
-      rev = "51cde5153affedb75f699c2fcb78e6f36090ef85";
+      rev = "2aebb6df96359449d7a67144107c657d8e7b76c7";
     };
-
     kernelPatches = [
       {
         name = "enable-testmode";
         patch = null;
         structuredExtraConfig.NL80211_TESTMODE = lib.kernel.yes;
-      }
-      # nixpkgs' nixos config sets GOOGLE_FIRMWARE, which the K900 mt7988 kernel doesn't have
-      {
-        name = "google-firmware";
-        patch = null;
-        structuredExtraConfig.GOOGLE_FIRMWARE = lib.mkForce (lib.kernel.option lib.kernel.yes);
       }
     ];
   };
