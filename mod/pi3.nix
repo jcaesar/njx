@@ -1,14 +1,29 @@
 {
+  pkgs,
   lib,
   config,
   flakes,
+  extendModules,
+  modulesPath,
   ...
-}:
-
-let
-    flake = flakes.nixos-hardware.nixosModules.raspberry-pi-3;
-    nixos-hw-mod = import flake config.system.build.argsCross.x86_64-linux;
-  in   {
+}: let
+  hw-flake = flakes.nixos-hardware.nixosModules.raspberry-pi-3;
+  nixos-hw-mod = import hw-flake config.system.build.argsCross.x86_64-linux;
+  install-mod = extendModules {
+    modules = [
+      "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
+      {
+        # https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-959797355
+        system.build.firmware = pkgs.runCommand "firmware" {} ''
+          mkdir firmware $out
+          ${config.sdImage.populateFirmwareCommands}
+          rm firmware/bcm271{1,2}-*
+          cp -r firmware/* $out
+        '';
+      }
+    ];
+  };
+in {
   njx.base = true;
   njx.slim = true;
   njx.sshUnlock.modules = ["smsc95xx"];
@@ -40,6 +55,9 @@ let
   # I'm not so fond of nixos-hardware, but nixpkgs doesn't want to provide linux-rpi anymore.
   boot.kernelPackages = nixos-hw-mod.boot.kernelPackages;
   hardware.firmware = nixos-hw-mod.hardware.firmware;
+  system.systemBuilderCommands = ''
+    ln -s ${install-mod} $out/firmware-board
+  '';
   nixpkgs.overlays = [
     (_final: super: {
       makeModulesClosure = x:
