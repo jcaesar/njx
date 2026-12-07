@@ -7,12 +7,12 @@
 }:
 rustPlatform.buildRustPackage (final: {
   pname = "dirge-agent";
-  version = "0.26.1";
+  version = "0.27.1";
   src = fetchCrate {
     inherit (final) pname version;
-    hash = "sha256-669FZRIfbc90taVr3/r4PW4B9+M6Mdg3dVrqWUsx2DY=";
+    hash = "sha256-XDc1xPZGPSBL8rnpYSZvcH7ABDEj9xcIwcTv3Plq6l0=";
   };
-  cargoHash = "sha256-qJw7JTR+isfSqvX8k1mEtyYcpq0N+t00QSQ5GcXxqlc=";
+  cargoHash = "sha256-6EoJp6tvhmem9HzDeItSCLgKrf5Nhe2uIxq5rNHIeCA=";
   prePatch = ''
     rm -rf .cargo # forces mold
     sed -r 's/^lto = |^codegen-units =/# &/'
