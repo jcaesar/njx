@@ -92,13 +92,6 @@
       ];
     in
       lib.mkIf (cfg ? diskoScript) {source = mov.diskoScript;};
-
-    # https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-959797355
-    system.build.firmware = pkgs.runCommand "firmware" {} ''
-      mkdir firmware $out
-      ${config.sdImage.populateFirmwareCommands}
-      cp -r firmware/* $out
-    '';
   };
   vm = {
     lib,
