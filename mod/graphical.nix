@@ -138,19 +138,4 @@
     settings.default_session.command = "${lib.getExe' pkgs.greetd "agreety"} --cmd ${lib.getExe' pkgs.niri "niri-session"}";
     useTextGreeter = true;
   };
-
-  system.systemBuilderCommands = let
-    # reproduce nonexposed envs from nixos/modules/hardware/opengl.nix
-    cfg = config.hardware.graphics;
-    package = pkgs.buildEnv {
-      name = "opengl-drivers";
-      paths = [cfg.package] ++ cfg.extraPackages;
-    };
-  in ''
-    mkdir -p $out/opengl
-    ln -s ${package} $out/opengl/driver
-  '';
-  systemd.tmpfiles.rules = [
-    "L+ /run/opengl-driver - - - - /run/booted-system/opengl/driver"
-  ];
 }
