@@ -3,7 +3,12 @@
   config,
   flakes,
   ...
-}: {
+}:
+
+let
+    flake = flakes.nixos-hardware.nixosModules.raspberry-pi-3;
+    nixos-hw-mod = import flake config.system.build.argsCross.x86_64-linux;
+  in   {
   njx.base = true;
   njx.slim = true;
   njx.sshUnlock.modules = ["smsc95xx"];
@@ -33,11 +38,8 @@
   };
 
   # I'm not so fond of nixos-hardware, but nixpkgs doesn't want to provide linux-rpi anymore.
-  boot.kernelPackages = let
-    flake = flakes.nixos-hardware.nixosModules.raspberry-pi-3;
-    mod = import flake config.system.build.argsCross.x86_64-linux;
-  in
-    mod.boot.kernelPackages;
+  boot.kernelPackages = nixos-hw-mod.boot.kernelPackages;
+  hardware.firmware = nixos-hw-mod.hardware.firmware;
   nixpkgs.overlays = [
     (_final: super: {
       makeModulesClosure = x:
