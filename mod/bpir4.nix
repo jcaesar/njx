@@ -17,12 +17,14 @@
   tfA = let
     f = {bootDevice ? "sdmmc"}: let
       uboot = pkgsCross.buildUBoot {
-        src = fetchTree {
-          type = "github";
+        src = pkgs.fetchFromGitHub {
           owner = "K900";
           repo = "u-boot";
-          # ref = "refs/heads/bpi-r4";
-          rev = "edf28fba63af6a97222f57551ae6d5b7a8e75527";
+          # ref = "refs/heads/2026.07-bpi-r4";
+          rev = "64203d2b0099aa6f18ab98ad7aeadd91a65202e8";
+          hash = "sha256-zsbjJaTTLnreAR1/F2HK+/CFWAIZQskqP6MQs2Yt3Ag=";
+          # these were produced from git clone + git archive + nix flake prefetch
+          # should be correct when there's no submodule
         };
         version = "2026.07-bpi-r4";
         defconfig = "mt7988a_bananapi_bpi-r4-bootstd_defconfig";
@@ -61,8 +63,8 @@
         src = pkgs.fetchFromGitHub {
           owner = "mtk-openwrt";
           repo = "arm-trusted-firmware";
-          rev = "e090770684e775711a624e68e0b28112227a4c38";
-          hash = "sha256-VI5OB2nWdXUjkSuUXl/0yQN+/aJp9Jkt+hy7DlL+PMg=";
+          rev = "476cf6629f7675c9857b59458851dda64de88343";
+          hash = "sha256-YYDu8seFAgpiO0NHIJ2xXmaSETJx0AB8F5jbC8fN52s=";
         };
         nativeBuildInputs =
           old.nativeBuildInputs
@@ -79,14 +81,14 @@
     lib.makeOverridable f {};
 
   kernel = pkgsCross.buildLinux {
-    version = "7.4.0-rc3";
-    modDirVersion = "7.4.0-rc3";
-    src = fetchTree {
-      type = "github";
+    version = "7.4.0-rc7";
+    modDirVersion = "7.4.0-rc7";
+    src = pkgs.fetchFromGitHub {
       owner = "K900";
       repo = "linux";
-      # ref = "refs/heads/bpi-r4-mt76-next";
-      rev = "2aebb6df96359449d7a67144107c657d8e7b76c7";
+      # ref = "refs/heads/bpi-r4-74";
+      rev = "ead67735cb4c2049752b6b018582836f533bd27a";
+      hash = "sha256-q6yJp4M5mIu2P9sstDUkqmHDlJTdHCuDZR/wKsE6OXM=";
     };
     kernelPatches = [
       {
