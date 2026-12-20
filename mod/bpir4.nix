@@ -170,6 +170,12 @@ in {
     allowDiscards = true;
   };
 
+  systemd.network.links = lib.genAttrs ["end0" "end1" "end2"] (ifc: {
+    matchConfig.Name = ifc;
+    linkConfig.TransmitChecksumOffload = false;
+    linkConfig.GenericReceiveOffload = false;
+  });
+
   environment.systemPackages = [update-firmware-sd update-firmware-spi];
   system.build.tfa = tfA;
   system.build.formatSd = pkgsBuild.writeShellApplication {
