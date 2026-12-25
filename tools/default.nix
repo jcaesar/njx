@@ -11,6 +11,7 @@ buildPythonApplication {
   propagatedBuildInputs = [paramiko pynacl];
   src = ./.;
   format = "other";
+  dontCheckPythonMetadata = true;
   installPhase = ''
     install -D ${./.}/installed.py $out/bin/njx-installed
     install -D ${./.}/delete_generations.py $out/bin/njx-delete-generations

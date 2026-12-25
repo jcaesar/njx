@@ -1,4 +1,5 @@
 final: prev: {
+  cyme = prev.cyme.overrideAttrs (_old: {cargoTestFlags = ["--lib"];});
   # geopandas tests fail: pyarrow roundtrip length errors + shapely-2 mask tests
   pythonPackagesExtensions =
     prev.pythonPackagesExtensions

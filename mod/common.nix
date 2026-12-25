@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   njx.base = true;
-  njx.binfmt = true;
+  # njx.binfmt = true; # TODO borked
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
@@ -39,7 +39,7 @@
       helix
       gh
       file
-      unar
+      # unar # TODO dependency build failure
       # httpie # better wget/curl, but xh is even better in most cases
       bat # better cat
       glow # cat for markdown

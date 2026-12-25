@@ -6,6 +6,7 @@
   ...
 }: {
   nix.channel.enable = false;
+  documentation.doc.enable = false; # TODO python doc failure workaround NixOS/nixpkgs#499166
   system.configurationRevision =
     flakes.self.rev or flakes.self.dirtyRev or "nogit";
   system.nixos.version = let

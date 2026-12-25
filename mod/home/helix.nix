@@ -28,10 +28,11 @@
             unit = "    ";
           };
         }
-        {
-          name = "nix";
-          language-servers = ["nixd"];
-        }
+        # TODO fail
+        # {
+        #   name = "nix";
+        #   language-servers = ["nixd"];
+        # }
         {
           name = "markdown";
           language-servers = ["ltex-ls-plus"];
@@ -40,7 +41,7 @@
         }
       ];
       language-server = {
-        nixd.command = lib.getExe pkgs.nixd;
+        # nixd.command = lib.getExe pkgs.nixd;
         ltex-ls-plus.command = lib.getExe pkgs.ltex-ls-plus;
         ltex-ls-plus.args = ["%{buffer_name}"];
       };

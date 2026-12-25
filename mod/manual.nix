@@ -15,10 +15,10 @@
       This NixOS config isn't perfect, some things need to be done manually after install.
 
       ${lib.concatStringsSep "\n\n" (lib.mapAttrsToList (key: value: ''
-        ## ${key}
+          ## ${key}
 
-        ${value}'')
-      cfg)}
+          ${value}'')
+        cfg)}
     '';
   file = pkgs.writeText "manual.md" text;
 in {

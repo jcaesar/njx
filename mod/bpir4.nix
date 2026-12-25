@@ -15,7 +15,9 @@
   pkgsBuild = pkgsCross.pkgsBuildBuild;
 
   tfA = let
-    f = {bootDevice ? "sdmmc"}: let
+    f = {
+      bootDevice ? "sdmmc",
+    }: let
       uboot = pkgsCross.buildUBoot {
         src = pkgs.fetchFromGitHub {
           owner = "K900";

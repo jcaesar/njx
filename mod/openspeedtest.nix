@@ -37,6 +37,18 @@ in {
     };
   };
   config = lib.mkIf (cfg.nginx-host != null) {
+    # gixy: `if` + `add_header` in the vhost below is the safe usage
+    # (return 200 ends processing); the origin echo is the
+    # upstream-recommended CORS setup for openspeedtest
+    services.nginx.checkConfig.skips = [
+      "if_is_evil"
+      "origins"
+      # keep the NixOS default skips
+      "default_server_flag"
+      "try_files_is_evil_too"
+      "proxy_buffering_off"
+      "ssl_ecdh_curve"
+    ];
     services.nginx.virtualHosts.${cfg.nginx-host} = {
       root = cfg.package;
       # taken from https://github.com/openspeedtest/Nginx-Configuration/blob/f452c9b25bd28b29f9d23b28b6c1ce709bcfde6c/OpenSpeedTest-Server.conf#L53
