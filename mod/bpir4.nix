@@ -93,6 +93,14 @@
       hash = "sha256-VpgRghv8gA4jRxaetpRPz5ZcdYNdeGD8wR/gW6HN7RI=";
     };
     kernelPatches = [
+     {
+        name = "fix-build-with-phylink-builtin";
+        patch = null;
+        structuredExtraConfig = {
+          FWNODE_PCS = lib.kernel.yes;
+          PCS_MTK_USXGMII = lib.kernel.yes;
+        };
+      }
       {
         name = "enable-testmode";
         patch = null;
