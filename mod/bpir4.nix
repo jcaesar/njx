@@ -84,13 +84,13 @@
 
   kernel = pkgsCross.buildLinux {
     version = "7.4.0-rc7";
-    modDirVersion = "7.4.0-rc7";
+    modDirVersion = "7.4.0";
     src = pkgs.fetchFromGitHub {
       owner = "K900";
       repo = "linux";
       # ref = "refs/heads/bpi-r4-74";
-      rev = "ead67735cb4c2049752b6b018582836f533bd27a";
-      hash = "sha256-q6yJp4M5mIu2P9sstDUkqmHDlJTdHCuDZR/wKsE6OXM=";
+      rev = "06ba162384dac5ff7ff08f2cd62457eb32178304";
+      hash = "sha256-VpgRghv8gA4jRxaetpRPz5ZcdYNdeGD8wR/gW6HN7RI=";
     };
     kernelPatches = [
       {
@@ -130,7 +130,7 @@ in {
   system.boot.loader.kernelFile = "Image";
   boot = {
     kernelPackages = pkgsCross.linuxPackagesFor kernel;
-    kernelParams = ["clk_ignore_unused" "cma=256M"];
+    kernelParams = ["clk_ignore_unused" "cma=256M" "mt7996e.wed_enable=1"];
     consoleLogLevel = 7;
 
     initrd.kernelModules = [
@@ -145,6 +145,10 @@ in {
       systemd-boot.enable = false;
       generic-extlinux-compatible.enable = true;
     };
+
+    extraModprobeConfig = ''
+      softdep sfp pre: pcs_mtk_usxgmii pcs_mtk_lynxi mtk_eth
+    '';
   };
   njx.leakrets = true;
 
