@@ -21,6 +21,14 @@ pkgs: prev: {
   dirge = pkgs.callPackage ./dirge.nix {};
   ferrosonic = pkgs.callPackage ./ferrosonic.nix {};
   legacyclonk = pkgs.callPackage ./legacyclonk {};
+  iamb-themed =
+    pkgs.runCommand "iamb-themed" {
+      nativeBuildInputs = [pkgs.makeWrapper];
+      meta.mainProgram = "iamb";
+    } ''
+      install -Dt $out/share/iamb/themes ${prev.iamb.src}/themes/*
+      makeWrapper ${pkgs.lib.getExe pkgs.iamb} $out/bin/iamb --prefix XDG_DATA_DIRS : $out/share
+    '';
   piper-tts-small = prev.lib.pipe pkgs.piper-tts [
     (p:
       p.override {
